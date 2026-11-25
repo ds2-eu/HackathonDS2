@@ -1,12 +1,12 @@
-# Hackathon Module Deployment Guide
+# Hackathon Module Chart Design and Publishing Guide
 
-Deploy your hackathon application to Kubernetes using the shared Helm chart and FluxCD.
+Creat your hackathon agent Containerisation Helm chart using the shared example.
 
 ## Overview
 
-During the hackathon, developers deploy their applications using a standardized Kubernetes deployment mechanism based on **Helm** and **FluxCD**.
+During the hackathon, developers will package their agents using a standardized Kubernetes deployment mechanism based on **DS2 Containerisation** which is based n **Helm** and **FluxCD**.
 
-A shared Helm chart provides the common deployment infrastructure. Developers only need to build their application, publish their container image, and configure the deployment using the provided `HelmRelease` template.
+A shared Helm chart provides the common deployment infrastructure. Developers only need to build their application, create their container image, configure the deployment using the provided `Helm` template and upload to **DS2 Module Marketplace
 
 This approach allows you to focus on building your solution instead of managing Kubernetes resources from scratch.
 
@@ -29,24 +29,25 @@ Navigate to the chart/ folder and find the hackathonmodule/ folder which is the 
 
 1. Update all names as per the name of the agent or app:
 
-    * For ease of use, if you are using a Linux machine you can run the script 'upatechart.sh'. This will replace all entries of hackathonmodule with
-      the name of your agent. For ease of use, we left modulecomponent1 as it is, which represents a single sub-component of your app, ie. only one running service vs frontend, backend, db ...
-
-    
-
+   For ease of use, if you are using a Linux machine you can run the script 'upatechart.sh'. This will replace all entries of hackathonmodule with
+   the name of your agent. For ease of use, we left modulecomponent1 as it is, which represents a single sub-component of your app,
+   ie. only one running service vs frontend, backend, db ...
+      ```bash
+      ./updatechart.sh myagent
+      ```
+    If not able to run the script developers can manually update all names:
     * Change the hackathonmodule/ folder to the name of your agent ie. myagent/
     * Edit hackathonmodule/Chart.yaml and change the name of the chart ie. 'name: myagent'
-    * Edit the hackathonmodule/templates/hackathonmodulecomponent1.yaml and change hackathonmodule to your agent name ie. 'myagent'
-        ```bash
-        sed -i 's/hackathonmodule/myagent/g' hackathonmodulecomponent1.yaml
-        ```
+    * Edit the hackathonmodule/templates/hackathonmodulecomponent1.yaml and change all entries of 'hackathonmodule' to your agent name ie. 'myagent'
     * Change the hackathonmodulecomponent1.yaml as per the name of the agent ie. 'myagentmodulecomponent1.yaml'
     
 
-## 2. Deployment template
+2. Update the HelmRelease template
+   Navigate to the templates/ folder inside the chart, and edit the 'myagentcomponent1.yaml' where myagent is the name of the agent being developed,
+   used in the previous step.
 
-Use the following HelmRelease template to deploy your hackathon component:
-
+   
+   Update the following sections of the helmrelease yaml file. 
 ```yaml
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
@@ -79,83 +80,20 @@ spec:
     {{- toYaml .Values.hackathonmodulecomponent1 | nindent 4 }}
 ```
 
-> **Important:** This is a Helm template, not a plain Kubernetes YAML file. The template variables are evaluated by Helm when the release is rendered.
-
----
-
-
-
-## 2. Configuration reference
-
-### Metadata
-
-```yaml
-metadata:
-  name: {{ .Release.Name }}-hackathonmodulecomponent1
-  namespace: {{ .Release.Namespace }}
-```
-
-| Parameter | Description |
-|---|---|
-| `metadata.name` | Name of the HelmRelease resource. |
-| `metadata.namespace` | Namespace in which the HelmRelease is created. |
-
-Chnage the .Release.Name 
-
-### Reconciliation interval - DO NOT CHANGE
-
-```yaml
-spec:
-  interval: 10m
-```
-
-FluxCD periodically reconciles the HelmRelease to ensure the deployed resources match the desired state.
-
-| Parameter | Description |
-|---|---|
-| `interval` | Reconciliation interval. The example uses 10 minutes. |
-
-### Helm chart - DO NOT CHANGE
-
-```yaml
-chart:
-  spec:
-    chart: ./charts/ds2modulebase4
-    version: '1.0.0'
-    sourceRef:
-      kind: GitRepository
-      name: ds2charts
-      namespace: ds2
-    interval: 10m
-```
-
-This configuration references the shared Helm chart used to deploy your application.
-
-| Parameter | Description |
-|---|---|
-| `chart` | Chart path used for the deployment. |
-| `version` | Version of the shared Helm chart. |
-| `sourceRef.kind` | Type of chart source (`GitRepository`). |
-| `sourceRef.name` | Name of the GitRepository containing the chart. |
-| `sourceRef.namespace` | Namespace where the GitRepository source is configured. |
-| `interval` | Chart source reconciliation interval. |
-
-> **Do not modify the shared chart reference** unless the hackathon organizers instruct you to do so.
-
-### Application configuration - TO CHANGE
+### Application Configuration
 
 ```yaml
 app:
-  name: hackathonmodulecomponent1
+  name: hackathonmodulecomponent1 
   port: 80
   env: true
 ```
 
-| Parameter | Description |
-|---|---|
-| `app.name` | Application component name. |
-| `app.port` | Application port configured for the base chart. |
-| `app.env` | Enables the environment configuration feature supported by the chart. |
+| Parameter | Description | Changes |
+|---|---|---|
+| `app.name` | Application component name. | This one has already been changed in the first step |
+| `app.port` | Application port configured for the base chart. | Change to your container port, the port where your agent is listening |
+| `app.env` | Enables the environment configuration feature supported by the chart. | Set to true if you need env parameters for the agent |
 
 ### Container image
 
@@ -165,14 +103,12 @@ image:
   tag: "0.0.1"
 ```
 
-| Parameter | Description |
-|---|---|
-| `image.name` | Container image name. |
-| `image.tag` | Container image tag/version. |
+| Parameter | Description | Changes |
+|---|---|---|
+| `image.name` | Container image name. | Change to the name of the container image created |
+| `image.tag` | Container image tag/version. | Change to the tag of the container image created. Always use a tag |
 
-Developers are responsible for building and publishing their container images.
-
-Make sure the image name and tag in the HelmRelease match the image published to your container registry.
+The container images will be uploaded during the Marketplace publishing steps.
 
 ### Service configuration
 
@@ -181,11 +117,9 @@ service:
   port: 8080
 ```
 
-| Parameter | Description |
-|---|---|
-| `service.port` | Kubernetes Service port configured by the base chart. |
-
-The example uses `app.port: 80` and `service.port: 8080`. Verify how the shared chart maps these values to the container port and Kubernetes Service.
+| Parameter | Description | Changes |
+|---|---|---|
+| `service.port` | Kubernetes Service port configured by the base chart. | Change if you want to expose the agent using a different port if not, you can leave the default value|
 
 ### Module configuration
 
@@ -196,11 +130,11 @@ module:
 
 This value identifies the module associated with the deployment.
 
-The module name is dynamically derived from the Helm release name, allowing the deployment template to be reused.
+The module name is dynamically derived from the Helm release name, allowing the deployment template to be reused. Developers don't have to change this value.
 
 ---
 
-## 3. Customizing your deployment
+### Customizing your deployment
 
 The template supports additional configuration through the following Helm expression:
 
@@ -208,7 +142,7 @@ The template supports additional configuration through the following Helm expres
 {{- toYaml .Values.hackathonmodulecomponent1 | nindent 4 }}
 ```
 
-This expression takes the values defined under `hackathonmodulecomponent1` in the parent chart's values file and injects them into the `values` section of the HelmRelease.
+This expression takes the values defined under `hackathonmodulecomponent1` in the chart's values file and injects them into the `values` section of the HelmRelease.
 
 It allows you to override or extend the configuration supported by the shared chart without modifying the shared chart itself.
 
