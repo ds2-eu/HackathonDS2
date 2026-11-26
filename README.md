@@ -6,3 +6,39 @@ HackathonDS2
 * Create Your Chart for the Agent Module
 * Publish the Agent Module to the DS2 Module Marketplace
 * Test in running on the DS2 Hackathon Sandbox
+
+
+# 🚀 Welcome to the DS2 Hackathon!
+
+<text>Ideas start here. Innovation is in your hands. Let's build something amazing!</text>
+
+Welcome to the **DS2 Hackathon**, where creativity meets technology! Your mission is to build your own Agent Module, connect it to the data, bring it into the DS2 ecosystem and make it come alive.
+
+Ready to turn your ideas into reality? Let's go! 🔥
+
+---
+
+## 🏁 Your Mission
+
+### 🧠 1. Develop Your Agent Module
+Bring your idea to life! Build your Agent Module, define what it does, and unleash its capabilities. Think big, experiment and make your agent stand out.
+
+### 🔍 2. Retrieve the Data <>
+Give your agent the knowledge it needs. Connect to the data, explore the available resources and make your agent smarter, more useful and ready for the challenge.
+
+### ⚙️ 3. Create Your Chart for the Agent Module
+Get your agent ready for deployment! Create the Helm chart and configure the necessary components to integrate your Agent Module into the DS2 platform.
+
+### 🌐 4. Publish Your Agent Module to the DS2 Module Marketplace
+It's time to share your creation! Publish your Agent Module to the DS2 Module Marketplace and make it part of the DS2 ecosystem.
+
+### 🚀 5. Test It Running in the DS2 Hackathon Sandbox
+Bring your agent to life! Deploy it in the DS2 Hackathon Sandbox, test it, experiment and see what it can do in a real running environment.
+
+---
+
+## 💡 Build. Connect. Deploy. Innovate.
+
+Your creativity is the limit. Make the most of the tools, data and platform available to you. Experiment, collaborate, break things, fix them and build something worth sharing.
+
+**Let the hacking begin! 🎉**
