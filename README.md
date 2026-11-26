@@ -16,6 +16,8 @@ Bring your idea to life! Build your Agent Module, define what it does, and unlea
 ### 🔍 2. Retrieve the Data
 Give your agent the knowledge it needs. Connect to the data, explore the available resources and make your agent smarter, more useful and ready for the challenge.
 
+👉 [Check Retrieve the Data Guide](./local catalog/README.md)
+
 ### ⚙️ 3. Create Your Chart for the Agent Module
 Get your agent ready for deployment! Create the Helm chart and configure the necessary components to integrate your Agent Module into the DS2 platform.
 
