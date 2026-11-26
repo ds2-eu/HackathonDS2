@@ -18,6 +18,7 @@ Give your agent the knowledge it needs. Connect to the data, explore the availab
 
 ### ⚙️ 3. Create Your Chart for the Agent Module
 Get your agent ready for deployment! Create the Helm chart and configure the necessary components to integrate your Agent Module into the DS2 platform.
+
 👉 [Check Chart Development Guide](./chart/README.md)
 
 ### 🌐 4. Publish Your Agent Module to the DS2 Module Marketplace
