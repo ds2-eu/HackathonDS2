@@ -210,10 +210,27 @@ or
         ...
    * Add the line {{- toYaml .Values.hackathonmodulecomponent1.config | nindent 6 }} at the bottom, notice it's different from the original one.
 
-If your agent does not need any env variable:
-      * Set app.env to false
-      * Delete the contents of the values file, leave only the commented '# values' line
-      * Delete the {{- toYaml .Values.hackathonmodulecomponent1 | nindent 4 }} line in the templates/hackathonmodulecomponent1.yaml file
+#### If your agent does not need any env variable:
+* Set app.env to false
+* Delete the contents of the values file, leave only the commented '# values' line
+* Delete the {{- toYaml .Values.hackathonmodulecomponent1 | nindent 4 }} line in the templates/hackathonmodulecomponent1.yaml file
+
+
+## Marketplace
+
+Once the chart is ready, you need to publish the agent in the **DS2 Module Marketplace**.
+
+The basic steps are:
+* Create a zip file from the chart. Developers need to zip the contents of the chart folder. That is, if the chart is myagent/ , ie. :
+  ```bash
+  zip -r myagent/*
+  ```
+* Export the container image as a tar file, ie. :
+  ```bash
+  docker save -o myimagename.tar ghcr.io/myimage:1.0.0
+  ```
+* Log in to the Marketplace at <https://marketplacefrontend.central.ds2.icelab.cloud/> using the ds2 user and password provided and follow the instructions at <https://ds2-eu.github.io/documentation/modules/PORTAL/#13a-creating-an-on-premise-asset>
+
 
 
 ## Happy hacking! 🚀
