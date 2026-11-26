@@ -1,6 +1,6 @@
 # Hackathon Module Chart Design and Publishing Guide
 
-Creat your hackathon agent Containerisation Helm chart using the shared example.
+Create your hackathon agent Containerisation Helm chart using the shared example.
 
 ## Overview
 
