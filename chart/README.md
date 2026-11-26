@@ -144,69 +144,71 @@ The template supports additional configuration through the following Helm expres
 
 This expression takes the values defined under `hackathonmodulecomponent1` in the chart's values file at /hackathonmodule/values.yaml, and injects them into the `values` section of the HelmRelease as env variables for the container.
 
-If users need to use env variables for agent configuration:
+#### If users need to use env variables for agent configuration:
+
 * Use env variables and allow to set them during deployment time
-      * Add any variable needed in the myagent/values.yaml file, under the myagentmodulecomponent1.config
-        ```bash
-        hackathonmodulecomponent1:
-          config:
-            DEMO_PARAM1: "The demo Parameter 1"
-            DEMO_PARAM2: "The demo Parameter 2"
-            ...
-        ```
+  * Add any variable needed in the myagent/values.yaml file, under the myagentmodulecomponent1.config
+  ```bash
+  hackathonmodulecomponent1:
+    config:
+      DEMO_PARAM1: "The demo Parameter 1"
+      DEMO_PARAM2: "The demo Parameter 2"
+      ...
+  ```
 or
+
 * Use env variables but hardcode them in the release yaml file without allowing users to change them during deployment time
-      * Delete the contents of the values files and leave only the commented '# values' line
-      * Delete the {{- toYaml .Values.hackathonmodulecomponent1 | nindent 4 }} line in the templates/hackathonmodulecomponent1.yaml file
-      * Add a new config section under the values section of templates/hackathonmodulecomponent1.yaml:
-        ```yaml
-        values:
-         app:
-           name: hackathonmodulecomponent1
-           port: 80
-           env: true
-         image:
-           name: hackathonmodulecomponent1
-           tag: "0.0.1"
-         service:
-           port: 8080
-         module:
-           name: {{ .Release.Name }}
-         config:
-           DEMO_PARAM1: "The demo Parameter 1"
-           DEMO_PARAM2: "The demo Parameter 2"
-           ...
+  * Delete the contents of the values files and leave only the commented '# values' line
+  * Delete the {{- toYaml .Values.hackathonmodulecomponent1 | nindent 4 }} line in the templates/hackathonmodulecomponent1.yaml file
+  * Add a new config section under the values section of templates/hackathonmodulecomponent1.yaml:
+  ```yaml
+  values:
+   app:
+     name: hackathonmodulecomponent1
+     port: 80
+     env: true
+   image:
+     name: hackathonmodulecomponent1
+     tag: "0.0.1"
+   service:
+     port: 8080
+   module:
+     name: {{ .Release.Name }}
+   config:
+     DEMO_PARAM1: "The demo Parameter 1"
+     DEMO_PARAM2: "The demo Parameter 2"
+     ...
 
 or
 * Use a mix of env variables during deployment time and hardcoded
-      * Add any variable needed in the myagent/values.yaml file, under the myagentmodulecomponent1.config
-        ```bash
-        hackathonmodulecomponent1:
-          config:
-            DEMO_PARAM1: "The demo Parameter 1"
-            DEMO_PARAM2: "The demo Parameter 2"
-            ...
-        ```
-      * Delete the {{- toYaml .Values.hackathonmodulecomponent1 | nindent 4 }} line in the templates/hackathonmodulecomponent1.yaml file
-      * Add a new config section under the values section of templates/hackathonmodulecomponent1.yaml:
-        ```yaml
-        values:
-         app:
-           name: hackathonmodulecomponent1
-           port: 80
-           env: true
-         image:
-           name: hackathonmodulecomponent1
-           tag: "0.0.1"
-         service:
-           port: 8080
-         module:
-           name: {{ .Release.Name }}
-         config:
-           DEMO_PARAM3: "The demo Parameter 3"
-           DEMO_PARAM4: "The demo Parameter 4"
-           ...
-      * Add the line {{- toYaml .Values.hackathonmodulecomponent1.config | nindent 6 }} at the bottom, notice it's different from the original one.
+  * Add any variable needed in the myagent/values.yaml file, under the myagentmodulecomponent1.config
+     ```bash
+     hackathonmodulecomponent1:
+       config:
+         DEMO_PARAM1: "The demo Parameter 1"
+         DEMO_PARAM2: "The demo Parameter 2"
+         ...
+     ```
+   * Delete the {{- toYaml .Values.hackathonmodulecomponent1 | nindent 4 }} line in the templates/hackathonmodulecomponent1.yaml file
+   * Add a new config section under the values section of templates/hackathonmodulecomponent1.yaml:
+     ```yaml
+     values:
+      app:
+        name: hackathonmodulecomponent1
+        port: 80
+        env: true
+      image:
+        name: hackathonmodulecomponent1
+        tag: "0.0.1"
+      service:
+        port: 8080
+      module:
+        name: {{ .Release.Name }}
+      config:
+        DEMO_PARAM3: "The demo Parameter 3"
+        DEMO_PARAM4: "The demo Parameter 4"
+        ...
+   * Add the line {{- toYaml .Values.hackathonmodulecomponent1.config | nindent 6 }} at the bottom, notice it's different from the original one.
 
 If your agent does not need any env variable:
       * Set app.env to false
