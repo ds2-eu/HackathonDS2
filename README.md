@@ -16,7 +16,7 @@ Bring your idea to life! Build your Agent Module, define what it does, and unlea
 ### 🔍 2. Retrieve the Data
 Give your agent the knowledge it needs. Connect to the data, explore the available resources and make your agent smarter, more useful and ready for the challenge.
 
-👉 [Check Retrieve the Data Guide](./local catalog/README.md)
+👉 [Check Retrieve the Data Guide](./localcatalog/README.md)
 
 ### ⚙️ 3. Create Your Chart for the Agent Module
 Get your agent ready for deployment! Create the Helm chart and configure the necessary components to integrate your Agent Module into the DS2 platform.
@@ -25,6 +25,8 @@ Get your agent ready for deployment! Create the Helm chart and configure the nec
 
 ### 🌐 4. Publish Your Agent Module to the DS2 Module Marketplace
 It's time to share your creation! Publish your Agent Module to the DS2 Module Marketplace and make it part of the DS2 ecosystem.
+
+👉 [Check Marketplace Guide](./marketplace/README.md)
 
 ### 🚀 5. Test It Running in the DS2 Hackathon Sandbox
 Bring your agent to life! Deploy it in the DS2 Hackathon Sandbox, test it, experiment and see what it can do in a real running environment.
