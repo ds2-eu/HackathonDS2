@@ -31,6 +31,8 @@ It's time to share your creation! Publish your Agent Module to the DS2 Module Ma
 ### 🚀 5. Test It Running in the DS2 Hackathon Sandbox
 Bring your agent to life! Deploy it in the DS2 Hackathon Sandbox, test it, experiment and see what it can do in a real running environment.
 
+Once upladed to the Marketplace, ask DS2 Hackathon support and mentors to deploy it.
+
 ---
 
 ## 💡 Build. Connect. Deploy. Innovate.
