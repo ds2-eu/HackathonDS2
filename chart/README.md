@@ -201,3 +201,16 @@ or
 * Set app.env to false
 * Delete the contents of the values file, leave only the commented '# values' line
 * Delete the {{- toYaml .Values.hackathonmodulecomponent1 | nindent 4 }} line in the templates/hackathonmodulecomponent1.yaml file
+
+### Additional Services
+
+If your agent needs more than one service, ie. more than one cntainer running such as frontend, backend, etc. :
+* Duplicate the helmrelease file ie. hackathonmodulecomponent2.yaml
+* Change the necessary fields as per the previous steps including the values file
+
+### Knowing Your URLS
+The URLs for your agent will be exposed using an ingress with the following URL: **https://${app.name}.hackathon.ds2.icelab.cloud**, for example if you named 
+your service as myagentbackend, the URL would be https://myagentbackend.hackathon.ds2.icelab.cloud.
+
+### Additional Information
+You can find additional information on DS2 Containerisation at <https://ds2-eu.github.io/documentation/modules/CONT/>
