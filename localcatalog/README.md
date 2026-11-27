@@ -11,17 +11,25 @@ This guide explains how to access data offers through the DS2 Local Catalog and 
 
 This page displays a list of all available data offers that you can retrieve data from.
 
+![Image description](images/portal.png)
+
+![Image description](images/acquired-assets.png)
+
 ## 2. Select a Data Offer
 
 1. Identify the data offer you wish to use in your project.
 2. Click on the **Data Offer** button to view its details.
 3. Click on the **Request Access** button.
 
+![Image description](images/request-access.png)
+
 ## 3. Initiate a Data Transfer
 
 1. Select the **Use Saved Agreement** option.
 2. Click on the **Transfer with Saved Agreement** button.
 3. Once the transfer has been initiated, click on the **Fetch Data** button to obtain your API access credentials.
+
+![Image description](images/trasnfer.png)
 
 ## 4. Retrieve Data Using the API
 
@@ -33,6 +41,8 @@ This section provides the following information:
 - **Authorization Token:** The token required to authenticate your API requests.
 
 To retrieve data programmatically, you must include the provided authorization token in the `Authorization` header of your HTTP request.
+
+![Image description](images/api.png)
 
 ### Example API Request
 
@@ -54,3 +64,5 @@ Replace `<ENDPOINT_URL>` and `<AUTHORIZATION_TOKEN>` with the corresponding valu
 You can also click on the **Show Data** button within the Local Catalog to preview the data returned by the endpoint.
 
 This allows you to inspect the data structure, format and content before integrating it into your hackathon project.
+
+![Image description](images/data.png)
