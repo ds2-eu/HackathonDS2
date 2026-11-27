@@ -10,19 +10,6 @@ A shared Helm chart provides the common deployment infrastructure. Developers on
 
 This approach allows you to focus on building your solution instead of managing Kubernetes resources from scratch.
 
-## Deployment architecture
-
-The deployment process follows this workflow:
-
-1. Develop your application.
-2. Build your container image and export to file
-3. Configure your HelmChart and HelmRelease.
-4. Publish the chart and image to Marketplace.
-5. Ask DS2 Hackathon Mentors for deployment
-6. Test your application.
-
----
-
 ## Helm Chart
 
 Navigate to the chart/ folder and find the hackathonmodule/ folder which is the chart template to be used for the agent being developed.
@@ -214,28 +201,3 @@ or
 * Set app.env to false
 * Delete the contents of the values file, leave only the commented '# values' line
 * Delete the {{- toYaml .Values.hackathonmodulecomponent1 | nindent 4 }} line in the templates/hackathonmodulecomponent1.yaml file
-
-
-## Marketplace
-
-Once the chart is ready, you need to publish the agent in the **DS2 Module Marketplace**.
-
-The basic steps are:
-* Create a zip file from the chart. Developers need to zip the contents of the chart folder. That is, if the chart is myagent/ , ie. :
-  ```bash
-  zip -r myagent/*
-  ```
-* Export the container image as a tar file, ie. :
-  ```bash
-  docker save -o myimagename.tar ghcr.io/myimage:1.0.0
-  ```
-* Log in to the Marketplace at <https://marketplacefrontend.central.ds2.icelab.cloud/> using the ds2 user and password provided and follow the instructions at <https://ds2-eu.github.io/documentation/modules/PORTAL/#13a-creating-an-on-premise-asset>
-
-
-
-## Happy hacking! 🚀
-
-Build your application, publish your image, configure your HelmRelease and let FluxCD handle the deployment.
-
-Focus on delivering your solution — the platform takes care of the deployment infrastructure.
-
