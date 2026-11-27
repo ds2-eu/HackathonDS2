@@ -4,6 +4,7 @@ agentname=$1
 
 if [ ! $# -eq 1 ]; then
 	echo "please enter the name of the agent"
+	exit 1
 fi
 
 mv hackathonmodule/ $agentname
