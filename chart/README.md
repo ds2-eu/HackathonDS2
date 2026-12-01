@@ -2,6 +2,8 @@
 
 Create your hackathon agent Containerisation Helm chart using the shared example.
 
+**IMPORTANT: This is a Bonus step, and there is no debugging process for it**
+
 ## Overview
 
 During the hackathon, developers will package their agents using a standardized Kubernetes deployment mechanism based on **DS2 Containerisation** which is based n **Helm** and **FluxCD**.
@@ -217,5 +219,3 @@ your service as myagentbackend, the URL would be https://myagentbackend.hackatho
 
 ### Additional Information
 You can find additional information on DS2 Containerisation at <https://ds2-eu.github.io/documentation/modules/CONT/>
-
-**IMPORTANT: This is a Bonus step, and there is no debugging process for it**
