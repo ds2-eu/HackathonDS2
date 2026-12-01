@@ -11,5 +11,6 @@ The basic steps are:
   ```bash
   docker save -o myimagename.tar ghcr.io/myimage:1.0.0
   ```
-* Log in to the Marketplace at <https://marketplacefrontend.central.ds2.icelab.cloud/> using the ds2 user and password provided and follow the instructions at 
+* Publish the agent as an **on-premise** asset in the Marketplace.
+  Log in to the Marketplace at <https://marketplacefrontend.central.ds2.icelab.cloud/> using the ds2 user and password provided and follow the instructions at 
 <https://ds2-eu.github.io/documentation/modules/PORTAL/#13a-creating-an-on-premise-asset>
