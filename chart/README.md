@@ -16,6 +16,9 @@ Navigate to the chart/ folder and find the hackathonmodule/ folder which is the 
 
 1. Update all names as per the name of the agent or app:
 
+   **IMPORTANT: Do not use upper case letters ie. using camelCase or PascalCase, the app.name is used to create the namespace in Kubernetes,
+   and upper case letters are not supported**
+   
    For ease of use, if you are using a Linux machine you can run the script 'upatechart.sh'. This will replace all entries of hackathonmodule with
    the name of your agent. For ease of use, we left modulecomponent1 as it is, which represents a single sub-component of your app,
    ie. only one running service vs frontend, backend, db ...
@@ -29,7 +32,7 @@ Navigate to the chart/ folder and find the hackathonmodule/ folder which is the 
     * Change the hackathonmodulecomponent1.yaml as per the name of the agent ie. 'myagentmodulecomponent1.yaml'
     
 
-2. Update the HelmRelease template
+3. Update the HelmRelease template
    Navigate to the templates/ folder inside the chart, and edit the 'myagentcomponent1.yaml' where myagent is the name of the agent being developed,
    used in the previous step.
 
