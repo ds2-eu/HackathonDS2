@@ -2,6 +2,8 @@
 
 Once the chart is ready, to publish the agent in the **DS2 Module Marketplace**, the basic steps are:
 
+**IMPORTANT: This is a Bonus step, and there is no debugging process for it**
+
 * Create a zip file from the chart. Developers need to zip the contents of the chart folder. That is, if the chart is myagent/ , ie. :
   ```bash
   zip -r myagent/*
@@ -18,6 +20,3 @@ Once the chart is ready, to publish the agent in the **DS2 Module Marketplace**,
   * Title: 'Marketplace Published Agent $myagent' where $myagent is the name of the agent in the Marketplace
   * Add any parameters needed for deployment: if you configured environment variables in the values file that need to be set,
     please include those values in the issue
-
-
-**IMPORTANT: This is a Bonus step, and there is no debugging process for it. The approval and deployment will be done after the Hackathon and there is no chance for troubleshooting. Both the details of publishing and working deployment will be valued**
