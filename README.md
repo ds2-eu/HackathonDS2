@@ -35,6 +35,16 @@ Once upladed to the Marketplace, ask DS2 Hackathon support and mentors to deploy
 
 ---
 
+## 🛠️ Dealing with Issues
+Running into trouble? Don't let technical hiccups slow you down! Here are a few steps to help you get unstuck:
+
+* Check the documentation: Review the guides and instructions for each step. Chances are, you may find the answer there.
+
+* Ask the mentors by opening a GitHub issue in this repository: If you're stuck or need a hand, reach out to the DS2 Hackathon mentors or support team.
+  Open a GitHub issue in this repository with your github user. Share the details: When reporting an issue, include as much information as possible.
+
+Don't be afraid to ask questions, experiment or try a different approach. Getting stuck is part of the journey!
+
 ## 💡 Build. Connect. Deploy. Innovate.
 
 Your creativity is the limit. Make the most of the tools, data and platform available to you. Experiment, collaborate, break things, fix them and build something worth sharing.
