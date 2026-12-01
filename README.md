@@ -18,17 +18,17 @@ Give your agent the knowledge it needs. Connect to the data, explore the availab
 
 👉 [Check Retrieve the Data Guide](./localcatalog/README.md)
 
-### ⚙️ 3. Create Your Chart for the Agent Module
+### ⚙️ 3. Create Your Chart for the Agent Module (Bonus)
 Get your agent ready for deployment! Create the Helm chart and configure the necessary components to integrate your Agent Module into the DS2 platform.
 
 👉 [Check Chart Development Guide](./chart/README.md)
 
-### 🌐 4. Publish Your Agent Module to the DS2 Module Marketplace
+### 🌐 4. Publish Your Agent Module to the DS2 Module Marketplace (Bonuse)
 It's time to share your creation! Publish your Agent Module to the DS2 Module Marketplace and make it part of the DS2 ecosystem.
 
 👉 [Check Marketplace Guide](./marketplace/README.md)
 
-### 🚀 5. Test It Running in the DS2 Hackathon Sandbox
+### 🚀 5. Test It Running in the DS2 Hackathon Sandbox (Bonus)
 Bring your agent to life! Deploy it in the DS2 Hackathon Sandbox, test it, experiment and see what it can do in a real running environment.
 
 Once upladed to the Marketplace, ask DS2 Hackathon support and mentors to deploy it.
