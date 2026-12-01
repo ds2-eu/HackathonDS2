@@ -6,7 +6,7 @@ Create your hackathon agent Containerisation Helm chart using the shared example
 
 During the hackathon, developers will package their agents using a standardized Kubernetes deployment mechanism based on **DS2 Containerisation** which is based n **Helm** and **FluxCD**.
 
-A shared Helm chart provides the common deployment infrastructure. Developers only need to build their application, create their container image, configure the deployment using the provided `Helm` template and upload to **DS2 Module Marketplace
+A shared Helm chart provides the common deployment infrastructure. Developers only need to build their application, create their container image, configure the deployment using the provided `Helm` template and upload to **DS2 Module Marketplace**
 
 This approach allows you to focus on building your solution instead of managing Kubernetes resources from scratch.
 
