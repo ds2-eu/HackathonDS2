@@ -217,3 +217,5 @@ your service as myagentbackend, the URL would be https://myagentbackend.hackatho
 
 ### Additional Information
 You can find additional information on DS2 Containerisation at <https://ds2-eu.github.io/documentation/modules/CONT/>
+
+**IMPORTANT: This is a Bonus step, and there is no debugging process for it**
