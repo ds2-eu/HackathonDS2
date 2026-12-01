@@ -23,7 +23,7 @@ Get your agent ready for deployment! Create the Helm chart and configure the nec
 
 👉 [Check Chart Development Guide](./chart/README.md)
 
-### 🌐 4. Publish Your Agent Module to the DS2 Module Marketplace (Bonuse)
+### 🌐 4. Publish Your Agent Module to the DS2 Module Marketplace (Bonus)
 It's time to share your creation! Publish your Agent Module to the DS2 Module Marketplace and make it part of the DS2 ecosystem.
 
 👉 [Check Marketplace Guide](./marketplace/README.md)
