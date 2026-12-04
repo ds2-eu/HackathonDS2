@@ -207,9 +207,18 @@ or
 * Delete the contents of the values file, leave only the commented '# values' line
 * Delete the {{- toYaml .Values.hackathonmodulecomponent1 | nindent 4 }} line in the templates/hackathonmodulecomponent1.yaml file
 
+#### Notes for sharing your secrets
+If you are using environment variables for secrets such as API Keys, you will need to share those values with the Hackathon mentors for agent deployment if publishing to the Marketplace. These are the options:
+* Share them as part of the Marketplace publishing GitHub issue: if the variables are not so secret just add them in the variables list as part of the publishing issue
+* Send them via email with the email to Elias when sending the demo video
+* Hardcode them in the image if the value is not going to change and do not use a variable for this
+* Hardcode them in the image and use an environment variable:
+  * If the environment variable is empty, use the hardcoded value
+  * If the environment variable is set, use the value from the variable
+
 ### Additional Services
 
-If your agent needs more than one service, ie. more than one cntainer running such as frontend, backend, etc. :
+If your agent needs more than one service, ie. more than one container running such as frontend, backend, etc. :
 * Duplicate the helmrelease file ie. hackathonmodulecomponent2.yaml
 * Change the necessary fields as per the previous steps including the values file
 
